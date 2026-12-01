@@ -1,5 +1,5 @@
 // Clash Verge Rev 扩展脚本
-// 版本：2026-11-24.1 成人网站国家粘性分流与 GitHub 下载补全
+// 版本：2026-12-02.1 广工商网校域名国内直连规则补充
 // 目标：真实节点筛选、业务分层、URLTest 自动择优、国内直连、未知国际默认代理。
 // 注意：URLTest 仅按指定健康检查 URL 的响应延迟择优，不代表吞吐量或丢包率。
 // 仅重建 proxy-groups 和 rules，不修改机场原始 proxies、DNS、TUN、订阅地址。
@@ -419,6 +419,10 @@ function main(config, profileName) {
   ];
 
   config.rules = [
+    // 广州工商学院及广工商网校：固定走现有国内直连策略组。
+    "DOMAIN-SUFFIX,gzgs.edu.cn," + CN,
+    "DOMAIN-SUFFIX,gzgsmooc.org.cn," + CN,
+
     // GitHub：网页、REST API、Raw、Release、资源文件及 Pages 统一走专用策略组。
     "DOMAIN-SUFFIX,github.com," + GITHUB,
     "DOMAIN-SUFFIX,githubusercontent.com," + GITHUB,
